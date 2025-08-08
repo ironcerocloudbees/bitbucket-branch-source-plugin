@@ -63,6 +63,7 @@ public class WebhookAutoRegisterListener extends ItemListener {
 
     @Override
     public void onCreated(Item item) {
+        LOGGER.log(Level.INFO, () -> "[ZD267879]*** onCreated " + ((item!=null)?item.getName():"null"));
         if (!isApplicable(item)) {
             return;
         }
@@ -71,6 +72,7 @@ public class WebhookAutoRegisterListener extends ItemListener {
 
     @Override
     public void onDeleted(Item item) {
+        LOGGER.log(Level.INFO, () -> "[ZD267879]*** onDeleted " + ((item!=null)?item.getName():"null"));
         if (!isApplicable(item)) {
             return;
         }
@@ -79,6 +81,7 @@ public class WebhookAutoRegisterListener extends ItemListener {
 
     @Override
     public void onUpdated(Item item) {
+        LOGGER.log(Level.INFO, () -> "[ZD267879]*** onUpdated " + ((item!=null)?item.getName():"null"));
         if (!isApplicable(item)) {
             return;
         }
@@ -86,23 +89,32 @@ public class WebhookAutoRegisterListener extends ItemListener {
     }
 
     private boolean isApplicable(Item item) {
+        LOGGER.log(Level.INFO, () -> "[ZD267879]*** checking if the " + ((item!=null)?item.getName():"null") + " item is applicable");
         if (!(item instanceof SCMSourceOwner)) {
+            LOGGER.log(Level.INFO, () -> "[ZD267879]*** " + ((item!=null)?item.getName():"null") + " item is not applicable because it is not an instance of SCMSourceOwner");
             return false;
         }
+        LOGGER.log(Level.INFO, () -> "[ZD267879]*** checking all the sources of " + ((item!=null)?item.getName():"null"));
         for (SCMSource source : ((SCMSourceOwner) item).getSCMSources()) {
+            LOGGER.log(Level.INFO, () -> "[ZD267879]*** checking source " + ((source!=null)?source.getClass().toString():"null") + " is a BitbucketSCMSource");
             if (source instanceof BitbucketSCMSource) {
+                LOGGER.log(Level.INFO, () -> "[ZD267879]*** " + ((source!=null)?source.getClass().toString():"null") + " is a BitbucketSCMSource");
                 return true;
             }
         }
+        LOGGER.log(Level.INFO, () -> "[ZD267879]*** there did not be a source for item " + ((item!=null)?item.getName():"null") + " with BitbucketSCMSource");
         return false;
     }
 
     private void registerHooksAsync(final SCMSourceOwner owner) {
+        LOGGER.log(Level.INFO, () -> "[ZD267879]*** Registering webhook async for " + ((owner!=null)?owner.getName():"null"));
         getExecutorService().submit(new SafeTimerTask() {
             @Override
             public void doRun() {
                 try {
+                    LOGGER.log(Level.INFO, () -> "[ZD267879]*** Running the doRun method for " + ((owner!=null)?owner.getName():"null"));
                     registerHooks(owner);
+                    LOGGER.log(Level.INFO, () -> "[ZD267879]*** Run the doRun method for " + ((owner!=null)?owner.getName():"null"));
                 } catch (IOException | InterruptedException e) {
                     LOGGER.log(Level.WARNING, "Could not register hooks for " + owner.getFullName(), e);
                 }
